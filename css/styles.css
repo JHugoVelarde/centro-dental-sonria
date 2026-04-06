@@ -1,0 +1,836 @@
+/* ==========================================================================
+   1. VARIABLES Y RESET BÁSICO (COLORES ORIGINALES EXTRACTADOS)
+   ========================================================================== */
+:root {
+    --primary-color: #fd834c; /* Naranja original */
+    --primary-hover: #eb662a; /* Naranja hover original */
+    --secondary-color: #00adef; /* Celeste brillante */
+    --dark-blue: #0f3d59; /* Azul marino */
+    --medium-blue: #0a5888; /* Azul medio */
+    --text-color: #333333; /* Texto oscuro original */
+    --text-light: #666666; /* Texto gris original */
+    --subheading-color: #999999; /* Gris claro para subtítulos */
+    --bg-light: #e6f0fa; /* Fondo claro original */
+    --white: #ffffff;
+    --font-main: 'Open Sans', sans-serif;
+}
+
+html {
+    scroll-padding-top: 140px; /* Este es el truco: compensa la altura de tu cabecera */
+}
+
+:target {
+    scroll-margin-top: 100px; /* Ajusta según el alto de tu menú */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    color: var(--text-color);
+    line-height: 1.6;
+    background-color: var(--white);
+    -webkit-font-smoothing: antialiased;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ==========================================================================
+   2. CLASES UTILITARIAS Y CONTENEDORES
+   ========================================================================== */
+.container {
+    width: 90%;
+    max-width: 1120px; /* Ancho máximo original */
+    margin: 0 auto;
+}
+
+.text-center { text-align: center; }
+.mt-4 { margin-top: 2rem; }
+
+.grid-3-cols, .grid-4-cols {
+    display: grid;
+}
+
+/* Aquí le devolvemos la separación exacta a las tres cajas flotantes */
+.grid-3-cols { 
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+    gap: 24px; 
+}
+
+.grid-4-cols { 
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); 
+    gap: 2rem; 
+}
+
+/* ==========================================================================
+   3. TIPOGRAFÍA Y BOTONES
+   ========================================================================== */
+h1 { font-size: 60px; font-weight: 900; line-height: 1.1; margin-bottom: 24px; color: var(--white); }
+h2 { font-size: 36px; font-weight: 900; line-height: 1.1; margin-bottom: 18px; color: var(--text-color); }
+h3 { font-size: 24px; font-weight: 900; line-height: 1.1; margin-bottom: 12px; color: var(--white); }
+h4 { font-size: 16px; font-weight: 900; color: var(--text-color); }
+
+.subheading {
+    display: block;
+    color: var(--subheading-color);
+    font-size: 14px;
+    font-weight: 400;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 16px 40px;
+    border-radius: 100px;
+    text-decoration: none;
+    font-weight: 900;
+    font-size: 16px;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--primary-color);
+    color: var(--white);
+    border: 1px solid var(--primary-color);
+}
+
+.btn-primary:hover {
+    background-color: var(--primary-hover);
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: var(--secondary-color);
+    border: 1px solid var(--secondary-color);
+    padding: 16px 40px;
+}
+
+.btn-outline:hover {
+    background-color: var(--white);
+    color: var(--dark-blue);
+}
+
+/* ==========================================================================
+   4. CABECERA (HEADER)
+   ========================================================================== */
+.main-header {
+    background-color: var(--white);
+    box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 15px 0;
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo img {
+    height: 110px; /* Tamaño original */
+}
+
+.main-nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: #0074c5; 
+    font-weight: 600;
+    font-size: 15px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 10px 15px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+.main-nav a:hover {
+    color: #ff8200; 
+    background-color: transparent;
+}
+
+.main-nav a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 15px; /* Alineada con el padding del texto */
+    background-color: #ff8200;
+    transition: width 0.3s ease;
+}
+
+.main-nav a:hover::after {
+    width: calc(100% - 30px); /* Se expande al ancho del texto */
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #7a549d;
+}
+
+/* ==========================================================================
+   Iconos Sociales de la Cabecera
+   ========================================================================== */
+
+.social-icon-link {
+    width: 44px; /* Agrandado el círculo */
+    height: 44px;
+    background-color: rgba(0, 0, 0, 0.05); /* Fondo semitransparente muy suave por defecto */
+    border-radius: 50%; /* Círculo perfecto */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-icon-link:hover {
+    background-color: #ff8200; 
+}
+
+/* Estilo para el icono vectorial (el dibujo) */
+.social-icon-link svg {
+    width: 24px; /* Agrandado el icono interno */
+    height: 24px;
+    fill: #0074c5; /* Tu nuevo color azul para el dibujo */
+    transition: all 0.3s ease;
+}
+
+/* Efecto al pasar el mouse por encima del dibujo */
+.social-icon-link:hover svg {
+    fill: #ffffff; /* El dibujo se pone blanco cuando el fondo es azul */
+}
+
+/* Ajustes específicos para el Header (arriba) */
+.social-icons {
+    display: flex;
+    gap: 15px; /* Espaciado entre iconos */
+    align-items: center;
+}
+
+/* Ajustes específicos para el Footer (abajo) */
+.footer-social {
+    display: flex;
+    gap: 15px; /* Espaciado idéntico al header */
+    justify-content: center; /* Centrados en el footer */
+}
+
+/* ==========================================================================
+   5. SECCIÓN HERO (PORTADA)
+   ========================================================================== */
+.hero-section {
+    /* Degradado azul oscuro sobre la imagen, como en el original */
+    background-image: linear-gradient(rgba(10,88,136,0.6), rgba(10,88,136,0.6)), url('../img/fondo-hero.jpg');
+    background-size: 115%;
+    background-position: right 20%;
+    background-repeat: no-repeat;
+    background-color: var(--bg-light);
+    padding: 160px 0 250px 0;
+    min-height: 75vh;
+    display: flex;
+    align-items: flex-start;
+}
+
+.hero-content h3 {
+    color: var(--white);       /* Aseguramos que sea blanco */
+    font-size: 24px;          /* Aumentamos el tamaño (antes p tenía 18px-20px) */
+    font-weight: 400;         /* Forzamos que NO esté en bold (normal) */
+    line-height: 1.4;         /* Ajustamos el espacio entre líneas */
+    margin-bottom: 40px;      /* ESTO SEPARA EL SUBTÍTULO DEL BOTÓN */
+    text-transform: none;     /* Aseguramos que no se ponga todo en mayúsculas */
+}
+
+.hero-content {
+    max-width: 60%;
+}
+
+.hero-content p {
+    font-size: 16px;
+    margin-bottom: 24px;
+    color: var(--white);
+}
+
+/* Ajuste para celulares para que no se vea raro el zoom */
+@media (max-width: 768px) {
+    .hero-section {
+        background-size: cover;
+        background-position: center;
+    }
+}
+
+/* ==========================================================================
+   6. TARJETAS (BENEFICIOS Y SERVICIOS)
+   ========================================================================== */
+
+/* --- Sección Beneficios (Las 3 fichas sobre el Hero) --- */
+.benefits-section {
+    margin-top: -120px; /* Efecto montado sobre el Hero */
+    position: relative;
+    z-index: 10;
+}
+
+/* Contenedor de las fichas (Asegura la separación que pediste) */
+.benefits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px; /* Separación blanca entre fichas */
+}
+
+.benefit-card {
+    padding: 30px 35px 40px 35px;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 280px;
+    transition: transform 0.3s ease;
+}
+
+/* 1ra y 3ra Ficha: Azul #0074c5 */
+.benefit-card:nth-child(1),
+.benefit-card:nth-child(3) { 
+    background-color: #0074c5 !important; 
+}
+
+/* 2da Ficha: Naranja #ff8200 */
+.benefit-card:nth-child(2) { 
+    background-color: #ed7b01 !important; 
+}
+
+.benefit-card .icon {
+    width: 60px; /* Tamaño ajustado para que no sea gigante */
+    height: auto;
+    margin-bottom: 20px;
+}
+
+/* Forzar que los SVG dentro de las fichas sean blancos */
+.benefit-card svg, 
+.benefit-card .icon svg {
+    fill: #ffffff !important;
+}
+
+.benefit-card h3 {
+    color: #ffffff;
+    margin-bottom: 15px;
+    font-size: 22px;
+}
+
+.benefit-card p {
+    color: #ffffff;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+.benefit-card .btn-outline {
+    color: #ffffff;
+    border: 2px solid #ffffff;
+    padding: 8px 20px;
+    text-decoration: none;
+    margin-top: auto; /* Empuja el botón al fondo de la tarjeta */
+    transition: all 0.3s ease;
+}
+
+.benefit-card .btn-outline:hover {
+    background-color: #ffffff;
+    color: #0074c5; /* Cambia al color de la ficha al pasar el mouse */
+}
+
+/* --- Sección Servicios --- */
+.services-section {
+    padding: 80px;
+    padding-bottom: 20px !important;
+    background-color: #ffffff;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 40px;
+}
+
+.service-item {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.service-item:hover {
+    transform: translateY(-5px);
+}
+
+.service-item img, 
+.service-item svg {
+    width: 72px;
+    height: 72px;
+    margin-bottom: 20px;
+    fill: #0074c5; /* Los iconos de servicios en el azul principal */
+}
+
+.service-item h4 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.service-item p {
+    color: #666;
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* Ajuste móvil para que las fichas no se peguen al Hero */
+@media (max-width: 991px) {
+    .benefits-section {
+        margin-top: 40px;
+        padding: 0 20px;
+    }
+}
+
+/* ==========================================================================
+   NUEVAS SECCIONES DE DETALLE (EQUIPO, CUIDADO, ESPECIALIZACIÓN)
+   ========================================================================== */
+
+.details-sections {
+    padding-top: 40px !important;
+    padding-bottom: 60px;
+    background-color: #ffffff;
+}
+
+/* 1. TÍTULO SUPERIOR (IGUAL A SERVICIOS) */
+.details-sections .text-center {
+    margin-bottom: 60px;
+    text-align: center; /* Solo el encabezado principal va centrado */
+}
+
+.details-sections .subheading {
+    display: block;
+    color: var(--text-light); /* Gris de tus otras secciones */
+    font-weight: 400;
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.details-sections .text-center h2 {
+    margin-top: 0 !important;
+    font-size: 42px;
+    color: var(--text-color); /* Negro/Oscuro de tus otras secciones */
+    font-weight: 800;
+    line-height: 1.1;
+}
+
+/* 2. FILAS DE DETALLE (ALINEACIÓN A LA IZQUIERDA) */
+.detail-row {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+    margin-bottom: 40px;
+    scroll-margin-top: 150px;
+    padding-top: 20px;
+    text-align: left; /* Todo el texto a la izquierda */
+}
+
+.row-reverse {
+    flex-direction: row-reverse;
+}
+
+/* 3. IMÁGENES Y CARRUSEL */
+.detail-image {
+    flex: 1;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+}
+
+.carrusel-container {
+    position: relative;
+    width: 100%;
+    height: 400px;
+    background-color: #f9f9f9;
+}
+
+.carrusel-slide {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+}
+
+.carrusel-slide.active {
+    opacity: 1;
+    position: relative;
+}
+
+.carrusel-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* 4. BOTONES DEL CARRUSEL (RESTAURADOS) */
+.prev-btn, .next-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(0, 0, 0, 0.4);
+    color: white;
+    border: none;
+    padding: 15px 10px;
+    cursor: pointer;
+    font-size: 18px;
+    z-index: 10;
+    transition: background-color 0.3s ease;
+}
+
+.prev-btn { left: 0; border-radius: 0 5px 5px 0; }
+.next-btn { right: 0; border-radius: 5px 0 0 5px; } /* FLECHA DERECHA RESTAURADA */
+
+.prev-btn:hover, .next-btn:hover {
+    background-color: #ff8200;
+}
+
+/* 5. TEXTOS DE LOS DETALLES */
+.detail-text {
+    flex: 1;
+}
+
+.detail-subtitle {
+    color: #0074c5; /* Azul de tus otros subtítulos */
+    font-weight: 700;
+    text-transform: uppercase;
+    font-size: 14px;
+    letter-spacing: 2px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.section-title-left {
+    color: var(--text-color);
+    font-size: 36px;
+    margin-bottom: 20px;
+    font-weight: 700;
+}
+
+.detail-text p {
+    color: var(--text-color);
+    line-height: 1.8;
+    margin-bottom: 25px;
+    font-size: 17px;
+}
+
+.detail-list {
+    list-style: none;
+    padding: 0;
+}
+
+.detail-list li {
+    padding-left: 30px;
+    position: relative;
+    margin-bottom: 12px;
+    color: var(--text-color);
+}
+
+.detail-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: #ff8200; /* Naranja solo para el check */
+    font-weight: 900;
+}
+
+/* 6. RESPONSIVE */
+@media (max-width: 991px) {
+    .detail-row, .row-reverse {
+        flex-direction: column;
+        gap: 30px;
+        text-align: left;
+    }
+    
+    .carrusel-container {
+        height: 280px;
+    }
+}
+
+/* ==========================================================================
+   7. OPINIONES (TESTIMONIOS) - REFACTORIZADO
+   ========================================================================== */
+.testimonials-section {
+    padding: 80px 0;
+    background-color: var(--bg-light);
+}
+
+/* Contenedor Grid (asegúrate de que el HTML tenga esta clase en el div que envuelve las tarjetas) */
+.testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.testimonial-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+}
+
+/* --- El globo de texto (donde aplicamos los colores) --- */
+.testimonial-text {
+    color: #ffffff;
+    padding: 20px 25px 30px 25px;
+    font-style: italic;
+    margin-bottom: 18px;
+    border-radius: 5px;
+    position: relative;
+    min-height: 120px; /* Para que todos los globos tengan un tamaño similar */
+}
+
+/* Intercalado de colores en los globos de texto */
+/* Impares (1, 3...): Azul #0074c5 */
+.testimonial-card:nth-child(odd) .testimonial-text {
+    background-color: #0074c5 !important;
+}
+
+/* Pares (2, 4...): Naranja #ff8200 */
+.testimonial-card:nth-child(even) .testimonial-text {
+    background-color: #ff8200 !important;
+}
+
+/* La pequeña flechita del globo (opcional, para que parezca un bocadillo) */
+.testimonial-text::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 20px;
+    border-left: 10px solid transparent;
+    border-right: 10px solid transparent;
+}
+
+.testimonial-card:nth-child(odd) .testimonial-text::after {
+    border-top: 10px solid #0074c5;
+}
+
+.testimonial-card:nth-child(even) .testimonial-text::after {
+    border-top: 10px solid #ff8200;
+}
+
+/* --- Parte inferior (Avatar y Autor) --- */
+.avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 100%;
+    margin-right: 12px;
+    display: inline-block;
+    vertical-align: middle;
+    object-fit: cover;
+}
+
+.author {
+    font-weight: 600; /* Un poco más de peso para que destaque */
+    color: #333333; /* Color oscuro para el nombre fuera del globo */
+    margin-top: 10px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+/* ==========================================================================
+   8. CONTACTO UBICACION MAPA
+   ========================================================================== */
+
+.map-container {
+    width: 100%;
+    height: 400px;
+    display: block;
+}
+
+.map-container iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+/* Ajuste para que en móviles el mapa no quede pequeño */
+@media (max-width: 991px) {
+    .map-container {
+        height: 300px;
+    }
+}
+
+/* ==========================================================================
+   9. FOOTER Y BOTÓN WHATSAPP
+   ========================================================================== */
+.main-footer {
+    padding: 30px 0 48px 0;
+    text-align: center;
+}
+
+.flex-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.footer-logo img {
+    opacity: 1 !important; /* Brillo total siempre */
+    filter: none !important; /* Eliminamos cualquier filtro gris o borroso */
+    transition: none !important; /* Quitamos la animación de cambio */
+    max-width: 200px; /* Ajusta este tamaño si lo ves muy grande o pequeño */
+    height: auto;
+    display: block;
+}
+
+/* Eliminamos el efecto cuando se pasa el mouse (hover) */
+.footer-logo img:hover {
+    opacity: 1 !important;
+    transform: none !important; /* Por si tenía algún movimiento */
+}
+
+.footer-info p {
+    color: #566d8f;
+}
+
+/* ==========================================================================
+   Botón Flotante de WhatsApp
+   ========================================================================== */
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 40px;
+    right: 40px;
+    background-color: #25d366; /* Verde característico de WhatsApp */
+    border-radius: 50%; /* Lo hace un círculo perfecto */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15); /* Sombra suave */
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1); /* Efecto de crecimiento al pasar el cursor */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.25);
+}
+
+.whatsapp-float img {
+    width: 35px; /* Tamaño del icono blanco dentro del círculo verde */
+    height: 35px;
+}
+
+/* ==========================================================================
+   9. MEDIA QUERIES (MÓVILES)
+   ========================================================================== */
+@media (max-width: 991px) {
+    .grid-3-cols, .grid-4-cols {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .benefits-section {
+        margin-top: 0; /* En móvil las cajas ya no flotan sobre el Hero */
+    }
+    
+    .hero-section {
+        background-size: cover;
+        background-position: right center; /* Mantiene a la doctora visible */
+        padding: 60px 0;
+    }
+
+    .hero-content {
+        max-width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 1120px) {
+    /* 1. Botón de hamburguesa */
+    .menu-toggle { 
+        display: block; 
+    }
+    
+    /* 2. Contenedor del menú oculto */
+    .main-nav {
+        display: none; 
+        width: 100%;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        background-color: #ffffff;
+        box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+        z-index: 999;
+    }
+    
+    /* Clase que activa el JS */
+    .main-nav.active {
+        display: block;
+    }
+    
+    .main-nav ul {
+        flex-direction: column;
+        gap: 0;
+    }
+    
+    /* 3. Estilo de los enlaces en móvil */
+    .main-nav a {
+        display: block;
+        padding: 18px 20px;
+        border-bottom: 1px solid #f0f0f0;
+        text-align: center;
+        color: #0074c5; /* Tu azul */
+        border-top: none;
+        position: relative;
+    }
+
+    /* Quitamos la línea animada de escritorio para que no estorbe en móvil */
+    .main-nav a::after {
+        display: none;
+    }
+
+    /* 4. Efecto al tocar la opción (Naranja) */
+    .main-nav a:active, 
+    .main-nav a:hover {
+        background-color: #fff9f5;
+        color: #ff8200; /* Tu naranja */
+    }
+
+    /* Limpieza de estados antiguos */
+    .main-nav a.active {
+        color: #0074c5;
+        background-color: transparent;
+    }
+    
+    /* 5. Ocultar iconos de la cabecera en móvil si estorban */
+    .social-icons { 
+        display: none; 
+    }
+}

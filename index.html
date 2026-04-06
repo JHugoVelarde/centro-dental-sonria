@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Clínica Dental Sonría - Ortodoncia, Endodoncia, Prótesis, Odontopediatría">
+    <title>Clínica Dental Sonría</title>
+
+    <link rel="icon" type="image/png" href="img/favicon.png">
+
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="img/logo_CDS.png" alt="G.O. Dent Logo">
+            </a>
+
+            <button class="menu-toggle" aria-label="Abrir menú">&#9776;</button>
+
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#servicios">Servicios</a></li>
+                    <li><a href="#detalles-info">Nosotros</a></li>
+                    <li><a href="#opiniones">Opiniones</a></li>
+                    <li><a href="#ubicacion">Contacto</a></li>
+                </ul>
+            </nav>
+
+            <div class="social-icons">
+                <a href="https://www.facebook.com/profile.php?id=100070949130926" class="social-icon-link"
+                    target="_blank" rel="noopener" aria-label="Facebook">
+                    <svg viewBox="0 0 32 32">
+                        <path d="M19 6h5v-6h-5c-3.86 0-7 3.14-7 7v3h-4v6h4v16h6v-16h5l1-6h-6v-3c0-0.542 0.458-1 1-1z">
+                        </path>
+                    </svg>
+                </a>
+                <a href="#" class="social-icon-link" target="_blank" rel="noopener" aria-label="Instagram">
+                    <svg viewBox="0 0 32 32">
+                        <path
+                            d="M16 2.881c4.275 0 4.781 0.019 6.462 0.094 1.563 0.069 2.406 0.331 2.969 0.55 0.744 0.288 1.281 0.638 1.837 1.194 0.563 0.563 0.906 1.094 1.2 1.838 0.219 0.563 0.481 1.412 0.55 2.969 0.075 1.688 0.094 2.194 0.094 6.463s-0.019 4.781-0.094 6.463c-0.069 1.563-0.331 2.406-0.55 2.969-0.288 0.744-0.637 1.281-1.194 1.837-0.563 0.563-1.094 0.906-1.837 1.2-0.563 0.219-1.413 0.481-2.969 0.55-1.688 0.075-2.194 0.094-6.463 0.094s-4.781-0.019-6.463-0.094c-1.563-0.069-2.406-0.331-2.969-0.55-0.744-0.288-1.281-0.637-1.838-1.194-0.563-0.563-0.906-1.094-1.2-1.837-0.219-0.563-0.481-1.413-0.55-2.969-0.075-1.688-0.094-2.194-0.094-6.463s0.019-4.781 0.094-6.463c0.069-1.563 0.331-2.406 0.55-2.969 0.288-0.744 0.638-1.281 1.194-1.838 0.563-0.563 1.094-0.906 1.838-1.2 0.563-0.219 1.412-0.481 2.969-0.55 1.681-0.075 2.188-0.094 6.463-0.094zM16 0c-4.344 0-4.887 0.019-6.594 0.094-1.7 0.075-2.869 0.35-3.881 0.744-1.056 0.412-1.95 0.956-2.837 1.85-0.894 0.888-1.438 1.781-1.85 2.831-0.394 1.019-0.669 2.181-0.744 3.881-0.075 1.713-0.094 2.256-0.094 6.6s0.019 4.887 0.094 6.594c0.075 1.7 0.35 2.869 0.744 3.881 0.413 1.056 0.956 1.95 1.85 2.837 0.887 0.887 1.781 1.438 2.831 1.844 1.019 0.394 2.181 0.669 3.881 0.744 1.706 0.075 2.25 0.094 6.594 0.094s4.888-0.019 6.594-0.094c1.7-0.075 2.869-0.35 3.881-0.744 1.050-0.406 1.944-0.956 2.831-1.844s1.438-1.781 1.844-2.831c0.394-1.019 0.669-2.181 0.744-3.881 0.075-1.706 0.094-2.25 0.094-6.594s-0.019-4.887-0.094-6.594c-0.075-1.7-0.35-2.869-0.744-3.881-0.394-1.063-0.938-1.956-1.831-2.844-0.887-0.887-1.781-1.438-2.831-1.844-1.019-0.394-2.181-0.669-3.881-0.744-1.712-0.081-2.256-0.1-6.6-0.1v0z">
+                        </path>
+                        <path
+                            d="M16 7.781c-4.537 0-8.219 3.681-8.219 8.219s3.681 8.219 8.219 8.219 8.219-3.681 8.219-8.219c0-4.537-3.681-8.219-8.219-8.219zM16 21.331c-2.944 0-5.331-2.387-5.331-5.331s2.387-5.331 5.331-5.331c2.944 0 5.331 2.387 5.331 5.331s-2.387 5.331-5.331 5.331z">
+                        </path>
+                        <path
+                            d="M26.462 7.456c0 1.060-0.859 1.919-1.919 1.919s-1.919-0.859-1.919-1.919c0-1.060 0.859-1.919 1.919-1.919s1.919 0.859 1.919 1.919z">
+                        </path>
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section id="inicio" class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1>Comprometidos<br>con tu bienestar</h1>
+                <h3>
+                    Tu primera consulta con <strong>50%</strong> de descuento<br>
+                </h3>
+                <a href="https://api.whatsapp.com/send?phone=59171205312&text=Hola,%20quisiera%20agendar%20una%20cita.%20Gracias"
+                    class="btn btn-primary" target="_blank" rel="noopener">AGENDA TU CITA</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits-section">
+        <div class="container grid-3-cols">
+            <div class="benefit-card">
+                <img src="img/icon-equipo.png" alt="Icono Equipo" class="icon">
+                <h3>Equipo</h3>
+                <p>Contamos con los mejores instrumentales dentales. Equipamiento para Periodoncia, Exodoncia,
+                    Endodoncia, Prótesis y Cirugía.</p>
+                <a href="#detalle-equipo" class="btn btn-outline" target="_blank">SABER MÁS</a>
+            </div>
+
+            <div class="benefit-card">
+                <img src="img/icon-cuidado.png" alt="Icono Cuidado" class="icon">
+                <h3>Cuidado</h3>
+                <p>Tratamiento personalizado para cada caso en un entorno totalmente seguro donde brindamos atención de
+                    excelente calidad.</p>
+                <a href="#detalle-cuidado" class="btn btn-outline" target="_blank">SABER MÁS</a>
+            </div>
+
+            <div class="benefit-card">
+                <img src="img/icon-especializacion.png" alt="Icono Especialización" class="icon">
+                <h3>Especialización</h3>
+                <p>Somos una Clínica Dental con una alta especialización y al más alto nivel para realizar el
+                    diagnóstico e intervenciones.</p>
+                <a href="#detalle-especializacion" class="btn btn-outline" target="_blank">SABER MÁS</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="services-section">
+        <div class="container text-center">
+            <span class="subheading">TE PRESENTAMOS</span>
+            <h2>Nuestros Servicios</h2>
+
+            <div class="grid-4-cols mt-4">
+                <div class="service-item">
+                    <img src="img/service-caries.png" alt="Caries">
+                    <h4>Caries</h4>
+                    <p>Tratamiento preventivo para reducir la incidencia y gravedad de la caries.</p>
+                </div>
+                <div class="service-item">
+                    <img src="img/service-periodoncia.png" alt="Periodoncia">
+                    <h4>Periodoncia</h4>
+                    <p>Procedimientos para corregir defectos producidos por enfermedades periodontales.</p>
+                </div>
+                <div class="service-item">
+                    <img src="img/service-implantes.png" alt="Implantes">
+                    <h4>Implantes</h4>
+                    <p>Sustituto artificial de titanio biocompatible para la raíz natural del diente.</p>
+                </div>
+                <div class="service-item">
+                    <img src="img/service-ortodoncia.png" alt="Ortodoncia">
+                    <h4>Ortodoncia</h4>
+                    <p>Tratamiento utilizado para corregir mordeduras desalineadas (dientes apiñados).</p>
+                </div>
+                <div class="service-item">
+                    <img src="img/service-prostodoncia.png" alt="Prostodoncia">
+                    <h4>Prostodoncia</h4>
+                    <p>Tratamiento con prótesis para restituir funciones y mejorar la calidad de vida.</p>
+                </div>
+                <div class="service-item">
+                    <img src="img/service-brackets.png" alt="Brackets">
+                    <h4>Brackets</h4>
+                    <p>Especialistas en colocación de brackets para alinear los dientes.</p>
+                </div>
+                <div class="service-item">
+                    <img src="img/service-endodoncia.png" alt="Endodoncia">
+                    <h4>Endodoncia</h4>
+                    <p>Extirpación de la pulpa dental enferma en el interior de la raíz del diente.</p>
+                </div>
+                <div class="service-item">
+                    <img src="img/service-cirugia.png" alt="Cirugía">
+                    <h4>Cirugía</h4>
+                    <p>Todo tipo de cirugías orales, extracciones de terceros molares e implantes.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="detalles-info" class="details-sections">
+        <div class="container text-center">
+            <span class="subheading">TE CONTAMOS UN POCO</span>
+            <h2>Sobre nosotros</h2>
+
+            <div id="detalle-equipo" class="detail-row">
+                <div class="detail-image carrusel-container">
+                    <div class="carrusel-slide active">
+                        <img src="img/equipo-1.jpg" alt="Nuestro Equipo 1">
+                    </div>
+                    <div class="carrusel-slide">
+                        <img src="img/equipo-2.jpg" alt="Nuestro Equipo 2">
+                    </div>
+                    <div class="carrusel-slide">
+                        <img src="img/equipo-3.jpg" alt="Nuestro Equipo 3">
+                    </div>
+
+                    <button class="prev-btn" onclick="moveSlide(this, -1)">&#10094;</button>
+                    <button class="next-btn" onclick="moveSlide(this, 1)">&#10095;</button>
+                </div>
+                <div class="detail-text">
+                    <span class="detail-subtitle">Equipo</span>
+                    <h2 class="section-title-left">Profesional</h2>
+                    <p>Contamos con especialistas altamente capacitados y en constante formación para brindarte una
+                        atención de vanguardia. La calidez humana es el pilar de nuestro servicio.</p>
+                    <ul class="detail-list">
+                        <li>Especialistas certificados</li>
+                        <li>Atención personalizada</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="detalle-cuidado" class="detail-row row-reverse">
+                <div class="detail-image carrusel-container">
+                    <div class="carrusel-slide active">
+                        <img src="img/equipo-1.jpg" alt="Nuestro Equipo 1">
+                    </div>
+                    <div class="carrusel-slide">
+                        <img src="img/equipo-2.jpg" alt="Nuestro Equipo 2">
+                    </div>
+                    <div class="carrusel-slide">
+                        <img src="img/equipo-3.jpg" alt="Nuestro Equipo 3">
+                    </div>
+
+                    <button class="prev-btn" onclick="moveSlide(this, -1)">&#10094;</button>
+                    <button class="next-btn" onclick="moveSlide(this, 1)">&#10095;</button>
+                </div>
+                <div class="detail-text">
+                    <span class="detail-subtitle">Priorizamos tu</span>
+                    <h2 class="section-title-left">Cuidado Integral</h2>
+                    <p>No solo tratamos dientes, cuidamos personas. Implementamos protocolos de bioseguridad estrictos y
+                        tecnología mínimamente invasiva para tu tranquilidad.</p>
+                    <ul class="detail-list">
+                        <li>Ambientes esterilizados</li>
+                        <li>Equipos de última generación</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div id="detalle-especializacion" class="detail-row">
+                <div class="detail-image carrusel-container">
+                    <div class="carrusel-slide active">
+                        <img src="img/equipo-1.jpg" alt="Nuestro Equipo 1">
+                    </div>
+                    <div class="carrusel-slide">
+                        <img src="img/equipo-2.jpg" alt="Nuestro Equipo 2">
+                    </div>
+                    <div class="carrusel-slide">
+                        <img src="img/equipo-3.jpg" alt="Nuestro Equipo 3">
+                    </div>
+
+                    <button class="prev-btn" onclick="moveSlide(this, -1)">&#10094;</button>
+                    <button class="next-btn" onclick="moveSlide(this, 1)">&#10095;</button>
+                </div>
+                <div class="detail-text">
+                    <span class="detail-subtitle">Máxima</span>
+                    <h2 class="section-title-left">Especialización</h2>
+                    <p>Desde ortodoncia hasta estética dental compleja, cubrimos todas las áreas de la odontología
+                        moderna en un solo lugar, garantizando resultados duraderos.</p>
+                    <ul class="detail-list">
+                        <li>Ortodoncia y Estética</li>
+                        <li>Implantes y Rehabilitación</li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section id="opiniones" class="testimonials-section">
+        <div class="container text-center">
+            <span class="subheading">Lo que dicen de Nosotros</span>
+            <h2>Opiniones</h2>
+
+            <div class="grid-3-cols mt-4">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Excelente! Recomendado!!! Me sentí super cómoda! !!! Y muy buena
+                        atención."</p>
+                    <img src="img/avatar-sandra.jpg" alt="Sandra Diaz" class="avatar">
+                    <p class="author">Sandra Diaz N</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Me atendieron muy rápido y me solucionaron el problema. El dentista fue
+                        muy cuidadoso y me dio mucha confianza."</p>
+                    <img src="img/avatar-juana.jpg" alt="Juana C Ramirez" class="avatar">
+                    <p class="author">Juana C Ramirez</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"No puedo estar más contento, me hicieron un blanqueamiento dental
+                        espectacular. Es la mejor clínica dental que he conocido."</p>
+                    <img src="img/avatar-juan.jpg" alt="Juan Esteban" class="avatar">
+                    <p class="author">Juan Esteban Fajardo</p>
+                </div>
+            </div>
+
+            <div class="grid-3-cols mt-4">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Excelente! Recomendado!!! Me sentí super cómoda! !!! Y muy buena
+                        atención."</p>
+                    <img src="img/avatar-sandra.jpg" alt="Sandra Diaz" class="avatar">
+                    <p class="author">Sandra Diaz N</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"Me atendieron muy rápido y me solucionaron el problema. El dentista fue
+                        muy cuidadoso y me dio mucha confianza."</p>
+                    <img src="img/avatar-juana.jpg" alt="Juana C Ramirez" class="avatar">
+                    <p class="author">Juana C Ramirez</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">"No puedo estar más contento, me hicieron un blanqueamiento dental
+                        espectacular. Es la mejor clínica dental que he conocido."</p>
+                    <img src="img/avatar-juan.jpg" alt="Juan Esteban" class="avatar">
+                    <p class="author">Juan Esteban Fajardo</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="ubicacion" class="details-sections">
+        <div class="container">
+            <div class="text-center">
+                <span class="subheading">DÓNDE ESTAMOS</span>
+                <h2 class="main-title">Nuestra Ubicación</h2>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-image">
+                    <img src="img/consultoriolpz.jpg" alt="Fachada Centro Dental">
+                </div>
+
+                <div class="detail-text">
+                    <div class="map-container"
+                        style="border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08);">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30599.36246444473!2d-68.10070379999999!3d-16.530120399999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x915f210025187ef7%3A0xd24cfd727b243a57!2sClinica%20Dental%20sonr%C3%ADa%20Dra.Saravia!5e0!3m2!1ses!2sbo!4v1775499724481!5m2!1ses!2sbo"
+                            width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+
+            <div class="detail-row">
+                <div class="detail-image">
+                    <img src="img/consultorioalto.jpg" alt="Fachada Centro Dental">
+                </div>
+
+                <div class="detail-text">
+                    <div class="map-container"
+                        style="border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08);">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1912.6663905186929!2d-68.166094412724!3d-16.50928895927598!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x915edf98fd691293%3A0x7c02182e8d6305d2!2sTorre%20Le%C3%B3n%20Mall%20Center!5e0!3m2!1ses!2sbo!4v1775502524276!5m2!1ses!2sbo"
+                            width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer id="donde-estamos" class="main-footer">
+        <div class="container flex-footer">
+            <div class="footer-logo">
+                <img src="img/logo_CDS.png" alt="Centro Dental Sonría">
+            </div>
+            <div class="footer-social">
+                <a href="https://www.facebook.com/profile.php?id=100070949130926" class="social-icon-link"
+                    target="_blank" rel="noopener" aria-label="Facebook">
+                    <svg viewBox="0 0 32 32">
+                        <path d="M19 6h5v-6h-5c-3.86 0-7 3.14-7 7v3h-4v6h4v16h6v-16h5l1-6h-6v-3c0-0.542 0.458-1 1-1z">
+                        </path>
+                    </svg>
+                </a>
+                <a href="#" class="social-icon-link" target="_blank" rel="noopener" aria-label="Instagram">
+                    <svg viewBox="0 0 32 32">
+                        <path
+                            d="M16 2.881c4.275 0 4.781 0.019 6.462 0.094 1.563 0.069 2.406 0.331 2.969 0.55 0.744 0.288 1.281 0.638 1.837 1.194 0.563 0.563 0.906 1.094 1.2 1.838 0.219 0.563 0.481 1.412 0.55 2.969 0.075 1.688 0.094 2.194 0.094 6.463s-0.019 4.781-0.094 6.463c-0.069 1.563-0.331 2.406-0.55 2.969-0.288 0.744-0.637 1.281-1.194 1.837-0.563 0.563-1.094 0.906-1.837 1.2-0.563 0.219-1.413 0.481-2.969 0.55-1.688 0.075-2.194 0.094-6.463 0.094s-4.781-0.019-6.463-0.094c-1.563-0.069-2.406-0.331-2.969-0.55-0.744-0.288-1.281-0.637-1.838-1.194-0.563-0.563-0.906-1.094-1.2-1.837-0.219-0.563-0.481-1.413-0.55-2.969-0.075-1.688-0.094-2.194-0.094-6.463s0.019-4.781 0.094-6.463c0.069-1.563 0.331-2.406 0.55-2.969 0.288-0.744 0.638-1.281 1.194-1.838 0.563-0.563 1.094-0.906 1.838-1.2 0.563-0.219 1.412-0.481 2.969-0.55 1.681-0.075 2.188-0.094 6.463-0.094zM16 0c-4.344 0-4.887 0.019-6.594 0.094-1.7 0.075-2.869 0.35-3.881 0.744-1.056 0.412-1.95 0.956-2.837 1.85-0.894 0.888-1.438 1.781-1.85 2.831-0.394 1.019-0.669 2.181-0.744 3.881-0.075 1.713-0.094 2.256-0.094 6.6s0.019 4.887 0.094 6.594c0.075 1.7 0.35 2.869 0.744 3.881 0.413 1.056 0.956 1.95 1.85 2.837 0.887 0.887 1.781 1.438 2.831 1.844 1.019 0.394 2.181 0.669 3.881 0.744 1.706 0.075 2.25 0.094 6.594 0.094s4.888-0.019 6.594-0.094c1.7-0.075 2.869-0.35 3.881-0.744 1.050-0.406 1.944-0.956 2.831-1.844s1.438-1.781 1.844-2.831c0.394-1.019 0.669-2.181 0.744-3.881 0.075-1.706 0.094-2.25 0.094-6.594s-0.019-4.887-0.094-6.594c-0.075-1.7-0.35-2.869-0.744-3.881-0.394-1.063-0.938-1.956-1.831-2.844-0.887-0.887-1.781-1.438-2.831-1.844-1.019-0.394-2.181-0.669-3.881-0.744-1.712-0.081-2.256-0.1-6.6-0.1v0z">
+                        </path>
+                        <path
+                            d="M16 7.781c-4.537 0-8.219 3.681-8.219 8.219s3.681 8.219 8.219 8.219 8.219-3.681 8.219-8.219c0-4.537-3.681-8.219-8.219-8.219zM16 21.331c-2.944 0-5.331-2.387-5.331-5.331s2.387-5.331 5.331-5.331c2.944 0 5.331 2.387 5.331 5.331s-2.387 5.331-5.331 5.331z">
+                        </path>
+                        <path
+                            d="M26.462 7.456c0 1.060-0.859 1.919-1.919 1.919s-1.919-0.859-1.919-1.919c0-1.060 0.859-1.919 1.919-1.919s1.919 0.859 1.919 1.919z">
+                        </path>
+                    </svg>
+                </a>
+            </div>
+            <div class="footer-info">
+                <p><strong>Dra. Bethsabe Saravia Llanos - Odontóloga</strong></p>
+                <p><strong>Ciudad de La Paz:</strong> Obrajes Calle 17 Edificio Mario Mercado entre Banco Mercantil y Farmacia Bolivia</p>
+                <p><strong>Ciudad de El Alto:</strong> Avenida 6 de Marzo y Calle 4, Edificio Torre León, Piso 2</p>
+                <p><strong>Teléfono/Whatsapp: +591 71205312</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://api.whatsapp.com/send?phone=59171205312" class="whatsapp-float" target="_blank" rel="noopener"
+        aria-label="Contactar por WhatsApp">
+        <img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M3.516 3.516c4.686-4.686 12.284-4.686 16.97 0 4.686 4.686 4.686 12.283 0 16.97a12.004 12.004 0 0 1-13.754 2.299l-5.814.735a.392.392 0 0 1-.438-.44l.748-5.788A12.002 12.002 0 0 1 3.517 3.517zm3.61 17.043.3.158a9.846 9.846 0 0 0 11.534-1.758c3.843-3.843 3.843-10.074 0-13.918-3.843-3.843-10.075-3.843-13.918 0a9.846 9.846 0 0 0-1.747 11.554l.16.303-.51 3.942a.196.196 0 0 0 .219.22l3.961-.501zm6.534-7.003-.933 1.164a9.843 9.843 0 0 1-3.497-3.495l1.166-.933a.792.792 0 0 0 .23-.94L9.561 6.96a.793.793 0 0 0-.924-.445 1291.6 1291.6 0 0 0-2.023.524.797.797 0 0 0-.588.88 11.754 11.754 0 0 0 10.005 10.005.797.797 0 0 0 .88-.587l.525-2.023a.793.793 0 0 0-.445-.923L14.6 13.327a.792.792 0 0 0-.94.23z'/%3E%3C/svg%3E"
+            alt="WhatsApp">
+    </a>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
