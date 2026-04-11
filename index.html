@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Clínica Dental Sonría - Ortodoncia, Endodoncia, Prótesis, Odontopediatría">
-    <title>Clínica Dental Sonría</title>
+    <title>Centro Dental Sonría</title>
 
     <link rel="icon" type="image/png" href="img/favicon.png">
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
@@ -17,7 +17,7 @@
     <header class="main-header">
         <div class="container header-container">
             <a href="index.html" class="logo">
-                <img src="img/logo_CDS.png" alt="G.O. Dent Logo">
+                <img src="img/logo_CDS.png" alt="Centro Dental Sonría">
             </a>
 
             <button class="menu-toggle" aria-label="Abrir menú">☰</button>
@@ -29,6 +29,7 @@
                     <li><a href="#detalles-info" data-key="nav_nosotros"></a></li>
                     <li><a href="#opiniones" data-key="nav_opiniones"></a></li>
                     <li><a href="#ubicacion" data-key="nav_contacto"></a></li>
+                    <li><a href="citas.html" style="color: #ff8200; font-weight: bold;" data-key="nav_citas"></a></li>
                 </ul>
             </nav>
 
@@ -60,10 +61,13 @@
     <section id="inicio" class="hero-section">
         <div class="container">
             <div class="hero-content">
-                <h1 data-key="hero_h1"></h1>
+                <h1 data-key="hero_h1"></h2>
                 <h3 data-key="hero_h3"></h3>
-                <a href="https://api.whatsapp.com/send?phone=59171205312&text=Hola,%20quisiera%20agendar%20una%20cita.%20Gracias"
-                    class="btn btn-primary" target="_blank" rel="noopener" data-key="hero_btn"></a>
+                
+                <div class="hero-buttons">
+                    <a href="citas.html" class="btn btn-primary" data-key="hero_btn"></a>
+                    <a href="https://api.whatsapp.com/send?phone=59171205312&text=Hola,%20quisiera%20agendar%20una%20cita.%20Gracias" class="btn btn-whatsapp" target="_blank" rel="noopener">AGENDAR POR WHATSAPP</a>
+                </div>
             </div>
         </div>
     </section>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agendar Cita - Centro Dental Sonría</title>
+    <link rel="icon" type="image/png" href="img/favicon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <style>
+        .citas-container {
+            max-width: 600px;
+            margin: 120px auto 60px auto; /* Margen para no chocar con el menú fijo */
+            padding: 40px;
+            background: #e8e8e8;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+        }
+        .form-group { margin-bottom: 20px; text-align: left; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 600; color: #333; }
+        .form-control { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; font-family: inherit; }
+        .btn-submit { width: 100%; background-color: #0074c5; color: white; padding: 15px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; font-size: 16px; margin-top: 10px;}
+        .btn-submit:hover { background-color: #ff8200; }
+        .admin-link { display: block; text-align: center; margin-top: 30px; font-size: 12px; color: #999; text-decoration: none; }
+        .admin-link:hover { color: #333; }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="img/logo_CDS.png" alt="Centro Dental Sonría">
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html#inicio">Inicio</a></li>
+                    <li><a href="index.html#servicios">Servicios</a></li>
+                    <li><a href="index.html#detalles-info">Nosotros</a></li>
+                    <li><a href="index.html#opiniones">Opiniones</a></li>
+                    <li><a href="index.html#ubicacion">Ubicación</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="citas-section">
+        <div class="container text-center">
+            <div class="citas-container">
+                <span class="subheading" style="color: #0074c5; display: block; margin-bottom: 10px; font-weight: bold; letter-spacing: 2px;">RESERVA EN LÍNEA</span>
+                <h2 style="margin-top: 0; margin-bottom: 30px; font-size: 32px;">Agendar tu Cita</h2>
+
+                <div id="auth-section">
+                    <p>Ingresa tu correo para agendar o gestionar tus citas.</p>
+                    <div class="form-group">
+                        <input type="email" id="email" class="form-control" placeholder="tu@correo.com" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="password" class="form-control" placeholder="Contraseña (mínimo 6 letras/números)" required>
+                    </div>
+                    <button id="btn-login" class="btn-submit">Entrar / Registrarse</button>
+                </div>
+
+                <div id="booking-section" style="display: none; text-align: left;">
+                    
+                    <div id="form-fields">
+                        <h3 style="margin-bottom: 20px; text-align: center; color: #333">Completa tus datos</h3>
+                        
+                        <div class="form-group">
+                            <label>Nombre Completo</label>
+                            <input type="text" id="nombre" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Teléfono / WhatsApp</label>
+                            <input type="tel" id="telefono" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Motivo de Consulta</label>
+                            <select id="motivo" class="form-control" required>
+                                <option value="" disabled selected>Selecciona una opción...</option>
+                                <option value="Limpieza">Limpieza Dental</option>
+                                <option value="Dolor">Dolor / Emergencia</option>
+                                <option value="Ortodoncia">Ortodoncia / Brackets</option>
+                                <option value="Presupuesto">Revisión / Presupuesto</option>
+                                <option value="Otro">Otro</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Fecha</label>
+                            <input type="date" id="fecha" class="form-control" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Hora</label>
+                            <select id="hora" class="form-control" required disabled>
+                                <option value="" disabled selected>Primero selecciona una fecha...</option>
+                            </select>
+                        </div>
+                        
+                        <button id="btn-agendar" class="btn-submit">Confirmar Cita</button>
+                        <button id="btn-logout" class="btn-submit" style="background-color: #ccc; color: #333; margin-top: 15px;">Cerrar Sesión</button>
+                        <div id="mensaje-sistema" style="margin-top: 15px; text-align: center; font-weight: bold;"></div>
+                    </div>
+
+                    <div id="success-message" style="display: none; text-align: center; padding: 20px 0;">
+                        <div style="font-size: 60px; margin-bottom: 10px;">✅</div>
+                        <h3 style="color: #0074c5; font-size: 24px; margin-bottom: 15px;">¡Cita Confirmada!</h3>
+                        <p style="font-size: 16px; color: #555; line-height: 1.5; margin-bottom: 25px;">
+                            Tu cita ha sido agendada exitosamente en nuestro sistema. Te contactaremos pronto por WhatsApp para cualquier detalle adicional.
+                        </p>
+                        <a href="index.html" class="btn-submit" style="display: inline-block; text-decoration: none; width: auto; padding: 12px 30px;">Volver a Inicio</a>
+                    </div>
+
+                </div>
+
+                <a href="dashboard.html" class="admin-link">Acceso exclusivo para Odontólogo</a>
+            </div>
+        </div>
+    </section>
+
+    <script src="js/citas.js"></script>
+</body>
+</html>

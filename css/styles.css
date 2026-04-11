@@ -852,3 +852,42 @@ h4 { font-size: 16px; font-weight: 900; color: var(--text-color); }
         display: none; 
     }
 }
+
+/* Estilos para alinear los botones en el inicio */
+.hero-buttons {
+    margin-top: 20px;
+    display: flex;
+    gap: 25px; /* Aumentamos el espacio entre botones a 25px */
+    justify-content: flex-start; /* RESTAURA LA ALINEACIÓN A LA IZQUIERDA */
+    flex-wrap: wrap; /* Mantiene la responsividad perfecta para celulares */
+}
+
+/* Asegurar que el texto del hero (H1 y H3) también se alinee a la izquierda */
+.hero-content {
+    text-align: left;
+}
+
+/* Color oficial de WhatsApp */
+.btn-whatsapp {
+    background-color: #25D366; 
+    color: #ffffff;
+    text-transform: uppercase;
+}
+
+/* Color al pasar el mouse por el botón de WhatsApp */
+.btn-whatsapp:hover {
+    background-color: #128C7E; 
+    color: #ffffff;
+}
+
+/* Ajustes específicos para celulares */
+@media (max-width: 768px) {
+    .hero-content h1 {
+        font-size: 32px; /* Reduce el tamaño del título principal */
+        line-height: 1.2; /* Ajusta el espacio entre las líneas */
+    }
+    
+    .hero-content h3 {
+        font-size: 18px; /* Reduce un poquito el subtítulo para que acompañe bien */
+    }
+}

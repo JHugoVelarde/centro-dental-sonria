@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agenda de Citas - Centro Dental Sonría</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+    <style>
+        .dashboard-container { max-width: 1000px; margin: 120px auto 60px auto; padding: 40px; background: #ffffff; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); }
+        .form-group { margin-bottom: 20px; text-align: left; }
+        .form-control { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 8px; }
+        .btn-submit { background-color: #0074c5; color: white; padding: 12px 20px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .btn-submit:hover { background-color: #ff8200; }
+        
+        /* Estilos para la tabla de citas */
+        .table-responsive { overflow-x: auto; margin-top: 20px; }
+        table { width: 100%; border-collapse: collapse; text-align: left; }
+        th, td { padding: 15px; border-bottom: 1px solid #eee; }
+        th { background-color: #f8f9fa; color: #333; font-weight: 700; }
+        tr:hover { background-color: #f1f8ff; }
+        
+        .badge { padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; background-color: #ffc107; color: #000; }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <img src="img/logo_CDS.png" alt="G.O. Dent Logo">
+            </a>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="index.html">Volver a la Web</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section>
+        <div class="container text-center">
+            <div class="dashboard-container">
+                <h2 style="margin-top: 0; margin-bottom: 20px; color: #0074c5;">Panel de Administración</h2>
+
+                <div id="admin-auth" style="max-width: 400px; margin: 0 auto;">
+                    <p>Ingresa tus credenciales de Odontólogo</p>
+                    <div class="form-group">
+                        <input type="email" id="admin-email" class="form-control" placeholder="Correo del Doctor" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="admin-password" class="form-control" placeholder="Contraseña" required>
+                    </div>
+                    <button id="btn-admin-login" class="btn-submit" style="width: 100%;">Entrar al Sistema</button>
+                    <div id="admin-error" style="color: red; margin-top: 15px;"></div>
+                </div>
+
+                <div id="admin-panel" style="display: none;">
+                    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                        <h3 style="margin: 0;">Agenda de Pacientes</h3>
+                        <button id="btn-admin-logout" class="btn-submit" style="background-color: #dc3545;">Cerrar Sesión</button>
+                    </div>
+                    
+                    <div class="table-responsive">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Hora</th>
+                                    <th>Paciente</th>
+                                    <th>Teléfono</th>
+                                    <th>Motivo</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-citas">
+                                </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>
