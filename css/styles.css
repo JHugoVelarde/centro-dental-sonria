@@ -43,6 +43,17 @@ img {
     display: block;
 }
 
+/* Forzar el tamaño de la imagen QR en el footer */
+.footer-logo .imagen-destacada {
+    width: 350px; /* Aquí puedes poner 150px, 200px, 250px, etc. */
+    max-width: none !important; /* Obliga a la imagen a ignorar el límite del 100% */
+}
+
+/* Evita que el contenedor flexbox aplaste la imagen */
+.footer-logo {
+    flex-shrink: 0;
+}
+
 /* ==========================================================================
    2. CLASES UTILITARIAS Y CONTENEDORES
    ========================================================================== */
@@ -891,3 +902,4 @@ h4 { font-size: 16px; font-weight: 900; color: var(--text-color); }
         font-size: 18px; /* Reduce un poquito el subtítulo para que acompañe bien */
     }
 }
+
