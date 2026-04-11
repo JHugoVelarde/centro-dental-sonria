@@ -158,6 +158,27 @@ window.cambiarEstado = async function(idCita, nuevoEstado) {
     }
 };
 
+// 8. LÓGICA PARA OCULTAR EL MENÚ AL HACER SCROLL (Smart Header)
+let ultimoScroll = 0;
+const header = document.querySelector('.main-header');
+
+window.addEventListener('scroll', () => {
+    // Obtenemos la posición actual del scroll
+    let scrollActual = window.pageYOffset || document.documentElement.scrollTop;
+    
+    // Si bajamos más de 50px, ocultamos el menú
+    if (scrollActual > ultimoScroll && scrollActual > 50) {
+        header.classList.add('header-oculto');
+    } 
+    // Si subimos, lo volvemos a mostrar
+    else {
+        header.classList.remove('header-oculto');
+    }
+    
+    // Guardamos la posición actual para la siguiente evaluación
+    ultimoScroll = scrollActual <= 0 ? 0 : scrollActual; // Evita rebotes negativos en celulares
+});
+
 // Arrancar
 verificarSesion();
 

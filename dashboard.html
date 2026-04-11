@@ -24,6 +24,20 @@
         tr:hover { background-color: #f1f8ff; }
         
         .badge { padding: 5px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; background-color: #ffc107; color: #000; }
+
+        /* Efecto para ocultar el menú al hacer scroll */
+        .main-header {
+            position: fixed; /* Asegura que el menú esté fijo arriba */
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: transform 0.3s ease-in-out; /* Animación suave */
+        }
+        
+        .header-oculto {
+            transform: translateY(-100%); /* Mueve el menú hacia arriba fuera de la pantalla */
+        }
     </style>
 </head>
 <body>
