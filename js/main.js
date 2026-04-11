@@ -1,3 +1,20 @@
+// Función para cargar los textos desde el JSON
+fetch('textos.json')
+    .then(respuesta => respuesta.json()) // Convierte el archivo a datos legibles
+    .then(textos => {
+        // Busca todas las etiquetas que tengan 'data-key'
+        const elementos = document.querySelectorAll('[data-key]');
+        
+        elementos.forEach(elemento => {
+            const clave = elemento.getAttribute('data-key');
+            // Si la clave existe en el JSON, inserta el texto
+            if (textos[clave]) {
+                elemento.innerHTML = textos[clave]; 
+            }
+        });
+    })
+    .catch(error => console.error('Error cargando los textos:', error));
+
 document.addEventListener('DOMContentLoaded', () => {
 
     // 1. FUNCIONALIDAD DEL MENÚ MÓVIL (HAMBURGUESA)

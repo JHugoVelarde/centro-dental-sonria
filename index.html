@@ -8,9 +8,7 @@
     <title>Clínica Dental Sonría</title>
 
     <link rel="icon" type="image/png" href="img/favicon.png">
-
     <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="css/styles.css">
 </head>
 
@@ -22,15 +20,15 @@
                 <img src="img/logo_CDS.png" alt="G.O. Dent Logo">
             </a>
 
-            <button class="menu-toggle" aria-label="Abrir menú">&#9776;</button>
+            <button class="menu-toggle" aria-label="Abrir menú">☰</button>
 
             <nav class="main-nav">
                 <ul>
-                    <li><a href="#inicio">Inicio</a></li>
-                    <li><a href="#servicios">Servicios</a></li>
-                    <li><a href="#detalles-info">Nosotros</a></li>
-                    <li><a href="#opiniones">Opiniones</a></li>
-                    <li><a href="#ubicacion">Contacto</a></li>
+                    <li><a href="#inicio" data-key="nav_inicio"></a></li>
+                    <li><a href="#servicios" data-key="nav_servicios"></a></li>
+                    <li><a href="#detalles-info" data-key="nav_nosotros"></a></li>
+                    <li><a href="#opiniones" data-key="nav_opiniones"></a></li>
+                    <li><a href="#ubicacion" data-key="nav_contacto"></a></li>
                 </ul>
             </nav>
 
@@ -62,12 +60,10 @@
     <section id="inicio" class="hero-section">
         <div class="container">
             <div class="hero-content">
-                <h1>Comprometidos<br>con tu bienestar</h1>
-                <h3>
-                    Tu primera consulta con <strong>50%</strong> de descuento<br>
-                </h3>
+                <h1 data-key="hero_h1"></h1>
+                <h3 data-key="hero_h3"></h3>
                 <a href="https://api.whatsapp.com/send?phone=59171205312&text=Hola,%20quisiera%20agendar%20una%20cita.%20Gracias"
-                    class="btn btn-primary" target="_blank" rel="noopener">AGENDA TU CITA</a>
+                    class="btn btn-primary" target="_blank" rel="noopener" data-key="hero_btn"></a>
             </div>
         </div>
     </section>
@@ -76,75 +72,72 @@
         <div class="container grid-3-cols">
             <div class="benefit-card">
                 <img src="img/icon-equipo.png" alt="Icono Equipo" class="icon">
-                <h3>Equipo</h3>
-                <p>Contamos con los mejores instrumentales dentales. Equipamiento para Periodoncia, Exodoncia,
-                    Endodoncia, Prótesis y Cirugía.</p>
-                <a href="#detalle-equipo" class="btn btn-outline" target="_blank">SABER MÁS</a>
+                <h3 data-key="ben_equipo_tit"></h3>
+                <p data-key="ben_equipo_desc"></p>
+                <a href="#detalle-equipo" class="btn btn-outline" target="_blank" data-key="ben_btn"></a>
             </div>
 
             <div class="benefit-card">
                 <img src="img/icon-cuidado.png" alt="Icono Cuidado" class="icon">
-                <h3>Cuidado</h3>
-                <p>Tratamiento personalizado para cada caso en un entorno totalmente seguro donde brindamos atención de
-                    excelente calidad.</p>
-                <a href="#detalle-cuidado" class="btn btn-outline" target="_blank">SABER MÁS</a>
+                <h3 data-key="ben_cuidado_tit"></h3>
+                <p data-key="ben_cuidado_desc"></p>
+                <a href="#detalle-cuidado" class="btn btn-outline" target="_blank" data-key="ben_btn"></a>
             </div>
 
             <div class="benefit-card">
                 <img src="img/icon-especializacion.png" alt="Icono Especialización" class="icon">
-                <h3>Especialización</h3>
-                <p>Somos una Clínica Dental con una alta especialización y al más alto nivel para realizar el
-                    diagnóstico e intervenciones.</p>
-                <a href="#detalle-especializacion" class="btn btn-outline" target="_blank">SABER MÁS</a>
+                <h3 data-key="ben_esp_tit"></h3>
+                <p data-key="ben_esp_desc"></p>
+                <a href="#detalle-especializacion" class="btn btn-outline" target="_blank" data-key="ben_btn"></a>
             </div>
         </div>
     </section>
 
     <section id="servicios" class="services-section">
         <div class="container text-center">
-            <span class="subheading">TE PRESENTAMOS</span>
-            <h2>Nuestros Servicios</h2>
+            <span class="subheading" data-key="serv_sub"></span>
+            <h2 data-key="serv_tit"></h2>
 
             <div class="grid-4-cols mt-4">
                 <div class="service-item">
                     <img src="img/service-caries.png" alt="Caries">
-                    <h4>Caries</h4>
-                    <p>Tratamiento preventivo para reducir la incidencia y gravedad de la caries.</p>
+                    <h4 data-key="serv_1_tit"></h4>
+                    <p data-key="serv_1_desc"></p>
                 </div>
                 <div class="service-item">
                     <img src="img/service-periodoncia.png" alt="Periodoncia">
-                    <h4>Periodoncia</h4>
-                    <p>Procedimientos para corregir defectos producidos por enfermedades periodontales.</p>
+                    <h4 data-key="serv_2_tit"></h4>
+                    <p data-key="serv_2_desc"></p>
                 </div>
                 <div class="service-item">
                     <img src="img/service-implantes.png" alt="Implantes">
-                    <h4>Implantes</h4>
-                    <p>Sustituto artificial de titanio biocompatible para la raíz natural del diente.</p>
+                    <h4 data-key="serv_3_tit"></h4>
+                    <p data-key="serv_3_desc"></p>
                 </div>
                 <div class="service-item">
                     <img src="img/service-ortodoncia.png" alt="Ortodoncia">
-                    <h4>Ortodoncia</h4>
-                    <p>Tratamiento utilizado para corregir mordeduras desalineadas (dientes apiñados).</p>
+                    <h4 data-key="serv_4_tit"></h4>
+                    <p data-key="serv_4_desc"></p>
                 </div>
                 <div class="service-item">
                     <img src="img/service-prostodoncia.png" alt="Prostodoncia">
-                    <h4>Prostodoncia</h4>
-                    <p>Tratamiento con prótesis para restituir funciones y mejorar la calidad de vida.</p>
+                    <h4 data-key="serv_5_tit"></h4>
+                    <p data-key="serv_5_desc"></p>
                 </div>
                 <div class="service-item">
                     <img src="img/service-brackets.png" alt="Brackets">
-                    <h4>Brackets</h4>
-                    <p>Especialistas en colocación de brackets para alinear los dientes.</p>
+                    <h4 data-key="serv_6_tit"></h4>
+                    <p data-key="serv_6_desc"></p>
                 </div>
                 <div class="service-item">
                     <img src="img/service-endodoncia.png" alt="Endodoncia">
-                    <h4>Endodoncia</h4>
-                    <p>Extirpación de la pulpa dental enferma en el interior de la raíz del diente.</p>
+                    <h4 data-key="serv_7_tit"></h4>
+                    <p data-key="serv_7_desc"></p>
                 </div>
                 <div class="service-item">
                     <img src="img/service-cirugia.png" alt="Cirugía">
-                    <h4>Cirugía</h4>
-                    <p>Todo tipo de cirugías orales, extracciones de terceros molares e implantes.</p>
+                    <h4 data-key="serv_8_tit"></h4>
+                    <p data-key="serv_8_desc"></p>
                 </div>
             </div>
         </div>
@@ -152,86 +145,62 @@
 
     <section id="detalles-info" class="details-sections">
         <div class="container text-center">
-            <span class="subheading">TE CONTAMOS UN POCO</span>
-            <h2>Sobre nosotros</h2>
+            <span class="subheading" data-key="nosotros_sub"></span>
+            <h2 data-key="nosotros_tit"></h2>
 
             <div id="detalle-equipo" class="detail-row">
                 <div class="detail-image carrusel-container">
-                    <div class="carrusel-slide active">
-                        <img src="img/equipo-1.jpg" alt="Nuestro Equipo 1">
-                    </div>
-                    <div class="carrusel-slide">
-                        <img src="img/equipo-2.jpg" alt="Nuestro Equipo 2">
-                    </div>
-                    <div class="carrusel-slide">
-                        <img src="img/equipo-3.jpg" alt="Nuestro Equipo 3">
-                    </div>
-
-                    <button class="prev-btn" onclick="moveSlide(this, -1)">&#10094;</button>
-                    <button class="next-btn" onclick="moveSlide(this, 1)">&#10095;</button>
+                    <div class="carrusel-slide active"><img src="img/equipo-1.jpg" alt="Nuestro Equipo 1"></div>
+                    <div class="carrusel-slide"><img src="img/equipo-2.jpg" alt="Nuestro Equipo 2"></div>
+                    <div class="carrusel-slide"><img src="img/equipo-3.jpg" alt="Nuestro Equipo 3"></div>
+                    <button class="prev-btn" onclick="moveSlide(this, -1)">❮</button>
+                    <button class="next-btn" onclick="moveSlide(this, 1)">❯</button>
                 </div>
                 <div class="detail-text">
-                    <span class="detail-subtitle">Equipo</span>
-                    <h2 class="section-title-left">Profesional</h2>
-                    <p>Contamos con especialistas altamente capacitados y en constante formación para brindarte una
-                        atención de vanguardia. La calidez humana es el pilar de nuestro servicio.</p>
+                    <span class="detail-subtitle" data-key="det_eq_sub"></span>
+                    <h2 class="section-title-left" data-key="det_eq_tit"></h2>
+                    <p data-key="det_eq_desc"></p>
                     <ul class="detail-list">
-                        <li>Especialistas certificados</li>
-                        <li>Atención personalizada</li>
+                        <li data-key="det_eq_li1"></li>
+                        <li data-key="det_eq_li2"></li>
                     </ul>
                 </div>
             </div>
 
             <div id="detalle-cuidado" class="detail-row row-reverse">
                 <div class="detail-image carrusel-container">
-                    <div class="carrusel-slide active">
-                        <img src="img/equipo-1.jpg" alt="Nuestro Equipo 1">
-                    </div>
-                    <div class="carrusel-slide">
-                        <img src="img/equipo-2.jpg" alt="Nuestro Equipo 2">
-                    </div>
-                    <div class="carrusel-slide">
-                        <img src="img/equipo-3.jpg" alt="Nuestro Equipo 3">
-                    </div>
-
-                    <button class="prev-btn" onclick="moveSlide(this, -1)">&#10094;</button>
-                    <button class="next-btn" onclick="moveSlide(this, 1)">&#10095;</button>
+                    <div class="carrusel-slide active"><img src="img/equipo-4.jpg" alt="Nuestro Equipo 1"></div>
+                    <div class="carrusel-slide"><img src="img/equipo-5.jpg" alt="Nuestro Equipo 2"></div>
+                    <div class="carrusel-slide"><img src="img/equipo-6.jpg" alt="Nuestro Equipo 3"></div>
+                    <button class="prev-btn" onclick="moveSlide(this, -1)">❮</button>
+                    <button class="next-btn" onclick="moveSlide(this, 1)">❯</button>
                 </div>
                 <div class="detail-text">
-                    <span class="detail-subtitle">Priorizamos tu</span>
-                    <h2 class="section-title-left">Cuidado Integral</h2>
-                    <p>No solo tratamos dientes, cuidamos personas. Implementamos protocolos de bioseguridad estrictos y
-                        tecnología mínimamente invasiva para tu tranquilidad.</p>
+                    <span class="detail-subtitle" data-key="det_cui_sub"></span>
+                    <h2 class="section-title-left" data-key="det_cui_tit"></h2>
+                    <p data-key="det_cui_desc"></p>
                     <ul class="detail-list">
-                        <li>Ambientes esterilizados</li>
-                        <li>Equipos de última generación</li>
+                        <li data-key="det_cui_li1"></li>
+                        <li data-key="det_cui_li2"></li>
                     </ul>
                 </div>
             </div>
 
             <div id="detalle-especializacion" class="detail-row">
                 <div class="detail-image carrusel-container">
-                    <div class="carrusel-slide active">
-                        <img src="img/equipo-1.jpg" alt="Nuestro Equipo 1">
-                    </div>
-                    <div class="carrusel-slide">
-                        <img src="img/equipo-2.jpg" alt="Nuestro Equipo 2">
-                    </div>
-                    <div class="carrusel-slide">
-                        <img src="img/equipo-3.jpg" alt="Nuestro Equipo 3">
-                    </div>
-
-                    <button class="prev-btn" onclick="moveSlide(this, -1)">&#10094;</button>
-                    <button class="next-btn" onclick="moveSlide(this, 1)">&#10095;</button>
+                    <div class="carrusel-slide active"><img src="img/equipo-7.jpg" alt="Nuestro Equipo 1"></div>
+                    <div class="carrusel-slide"><img src="img/equipo-8.jpg" alt="Nuestro Equipo 2"></div>
+                    <div class="carrusel-slide"><img src="img/equipo-9.jpg" alt="Nuestro Equipo 3"></div>
+                    <button class="prev-btn" onclick="moveSlide(this, -1)">❮</button>
+                    <button class="next-btn" onclick="moveSlide(this, 1)">❯</button>
                 </div>
                 <div class="detail-text">
-                    <span class="detail-subtitle">Máxima</span>
-                    <h2 class="section-title-left">Especialización</h2>
-                    <p>Desde ortodoncia hasta estética dental compleja, cubrimos todas las áreas de la odontología
-                        moderna en un solo lugar, garantizando resultados duraderos.</p>
+                    <span class="detail-subtitle" data-key="det_esp_sub"></span>
+                    <h2 class="section-title-left" data-key="det_esp_tit"></h2>
+                    <p data-key="det_esp_desc"></p>
                     <ul class="detail-list">
-                        <li>Ortodoncia y Estética</li>
-                        <li>Implantes y Rehabilitación</li>
+                        <li data-key="det_esp_li1"></li>
+                        <li data-key="det_esp_li2"></li>
                     </ul>
                 </div>
             </div>
@@ -241,73 +210,48 @@
 
     <section id="opiniones" class="testimonials-section">
         <div class="container text-center">
-            <span class="subheading">Lo que dicen de Nosotros</span>
-            <h2>Opiniones</h2>
+            <span class="subheading" data-key="op_sub"></span>
+            <h2 data-key="op_tit"></h2>
 
             <div class="grid-3-cols mt-4">
                 <div class="testimonial-card">
-                    <p class="testimonial-text">"Excelente! Recomendado!!! Me sentí super cómoda! !!! Y muy buena
-                        atención."</p>
-                    <img src="img/avatar-sandra.jpg" alt="Sandra Diaz" class="avatar">
-                    <p class="author">Sandra Diaz N</p>
+                    <p class="testimonial-text" data-key="test1_txt"></p>
+                    <img src="img/facebook.jpg" alt="Sandra Diaz" class="avatar">
+                    <p class="author" data-key="test1_auth"></p>
                 </div>
                 <div class="testimonial-card">
-                    <p class="testimonial-text">"Me atendieron muy rápido y me solucionaron el problema. El dentista fue
-                        muy cuidadoso y me dio mucha confianza."</p>
-                    <img src="img/avatar-juana.jpg" alt="Juana C Ramirez" class="avatar">
-                    <p class="author">Juana C Ramirez</p>
+                    <p class="testimonial-text" data-key="test2_txt"></p>
+                    <img src="img/facebook.jpg" alt="Juana C Ramirez" class="avatar">
+                    <p class="author" data-key="test2_auth"></p>
                 </div>
                 <div class="testimonial-card">
-                    <p class="testimonial-text">"No puedo estar más contento, me hicieron un blanqueamiento dental
-                        espectacular. Es la mejor clínica dental que he conocido."</p>
-                    <img src="img/avatar-juan.jpg" alt="Juan Esteban" class="avatar">
-                    <p class="author">Juan Esteban Fajardo</p>
+                    <p class="testimonial-text" data-key="test3_txt"></p>
+                    <img src="img/facebook.jpg" alt="Juan Esteban" class="avatar">
+                    <p class="author" data-key="test3_auth"></p>
                 </div>
             </div>
 
-            <div class="grid-3-cols mt-4">
-                <div class="testimonial-card">
-                    <p class="testimonial-text">"Excelente! Recomendado!!! Me sentí super cómoda! !!! Y muy buena
-                        atención."</p>
-                    <img src="img/avatar-sandra.jpg" alt="Sandra Diaz" class="avatar">
-                    <p class="author">Sandra Diaz N</p>
-                </div>
-                <div class="testimonial-card">
-                    <p class="testimonial-text">"Me atendieron muy rápido y me solucionaron el problema. El dentista fue
-                        muy cuidadoso y me dio mucha confianza."</p>
-                    <img src="img/avatar-juana.jpg" alt="Juana C Ramirez" class="avatar">
-                    <p class="author">Juana C Ramirez</p>
-                </div>
-                <div class="testimonial-card">
-                    <p class="testimonial-text">"No puedo estar más contento, me hicieron un blanqueamiento dental
-                        espectacular. Es la mejor clínica dental que he conocido."</p>
-                    <img src="img/avatar-juan.jpg" alt="Juan Esteban" class="avatar">
-                    <p class="author">Juan Esteban Fajardo</p>
-                </div>
-            </div>
         </div>
     </section>
 
     <section id="ubicacion" class="details-sections">
         <div class="container">
             <div class="text-center">
-                <span class="subheading">DÓNDE ESTAMOS</span>
-                <h2 class="main-title">Nuestra Ubicación</h2>
+                <span class="subheading" data-key="ubi_sub"></span>
+                <h2 class="main-title" data-key="ubi_tit"></h2>
             </div>
 
             <div class="detail-row">
                 <div class="detail-image">
                     <img src="img/consultoriolpz.jpg" alt="Fachada Centro Dental">
                 </div>
-
                 <div class="detail-text">
                     <div class="map-container"
                         style="border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08);">
                         <iframe
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30599.36246444473!2d-68.10070379999999!3d-16.530120399999998!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x915f210025187ef7%3A0xd24cfd727b243a57!2sClinica%20Dental%20sonr%C3%ADa%20Dra.Saravia!5e0!3m2!1ses!2sbo!4v1775499724481!5m2!1ses!2sbo"
                             width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade">
-                        </iframe>
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
                     </div>
                 </div>
             </div>
@@ -316,19 +260,16 @@
                 <div class="detail-image">
                     <img src="img/consultorioalto.jpg" alt="Fachada Centro Dental">
                 </div>
-
                 <div class="detail-text">
                     <div class="map-container"
                         style="border-radius: 15px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.08);">
                         <iframe
                             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1912.6663905186929!2d-68.166094412724!3d-16.50928895927598!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x915edf98fd691293%3A0x7c02182e8d6305d2!2sTorre%20Le%C3%B3n%20Mall%20Center!5e0!3m2!1ses!2sbo!4v1775502524276!5m2!1ses!2sbo"
                             width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy"
-                            referrerpolicy="no-referrer-when-downgrade">
-                        </iframe>
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
                     </div>
                 </div>
             </div>
-
         </div>
     </section>
 
@@ -360,10 +301,10 @@
                 </a>
             </div>
             <div class="footer-info">
-                <p><strong>Dra. Bethsabe Saravia Llanos - Odontóloga</strong></p>
-                <p><strong>Ciudad de La Paz:</strong> Obrajes Calle 17 Edificio Mario Mercado entre Banco Mercantil y Farmacia Bolivia</p>
-                <p><strong>Ciudad de El Alto:</strong> Avenida 6 de Marzo y Calle 4, Edificio Torre León, Piso 2</p>
-                <p><strong>Teléfono/Whatsapp: +591 71205312</strong></p>
+                <p data-key="foot_info1"></p>
+                <p data-key="foot_info2"></p>
+                <p data-key="foot_info3"></p>
+                <p data-key="foot_info4"></p>
             </div>
         </div>
     </footer>

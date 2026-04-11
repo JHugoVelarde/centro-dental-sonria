@@ -309,6 +309,10 @@ h4 { font-size: 16px; font-weight: 900; color: var(--text-color); }
     transition: transform 0.3s ease;
 }
 
+.benefit-card p {
+    text-align: justify;
+}
+
 /* 1ra y 3ra Ficha: Azul #0074c5 */
 .benefit-card:nth-child(1),
 .benefit-card:nth-child(3) { 
@@ -372,12 +376,26 @@ h4 { font-size: 16px; font-weight: 900; color: var(--text-color); }
 }
 
 .service-item {
+    text-align: justify;
+    flex-direction: column;
+    display: flex;
+    align-items: center;
+    background-color: #e0e0e0; /* Fondo gris suave */
+    border: 1px solid #0074c5; /* Borde sutil */
+    border-radius: 15px;       /* Esquinas redondeadas */
+    padding: 30px 20px;        /* Espacio interno para que respire el contenido */
+    height: 100%;              /* Para que todas las tarjetas midan lo mismo */
+    transition: transform 0.3s ease;
+}
+
+/*
+.service-item {
     text-align: center;
     display: flex;
     flex-direction: column;
     align-items: center;
     transition: transform 0.3s ease;
-}
+}*/
 
 .service-item:hover {
     transform: translateY(-5px);
